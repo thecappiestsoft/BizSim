@@ -1,0 +1,142 @@
+/* =====================================================================
+   BizSim Hot-Seat — Motywy kolorystyczne
+   Jasny  = ZESZYT W KRATKĘ (papier, niebieski długopis, zakreślacz, pieczątki)
+   Ciemny = TABLICA SZKOLNA (zielona tablica, kreda, drewniana rama)
+   Przełączane atrybutem <html data-theme="light|dark">.
+   Komponenty używają WYŁĄCZNIE zmiennych z tego pliku.
+   ===================================================================== */
+:root,
+[data-theme="light"] {
+  /* powierzchnie */
+  --c-bg: #fbfaf4;              /* papier zeszytu */
+  --c-grid: #d9e6f1;            /* kratka */
+  --c-margin: #e0675c;          /* czerwony margines */
+  --c-surface: #ffffff;         /* czysta kartka */
+  --c-surface-2: #f3f6fa;       /* lekko zacieniony papier */
+  --c-line: #c9d3de;            /* linie, obramowania */
+  --c-line-strong: #8f9aa8;
+
+  /* tekst */
+  --c-text: #22262e;            /* grafit */
+  --c-text-muted: #5d6573;
+  --c-on-ink: #ffffff;
+
+  /* atrament i przybory */
+  --c-ink: #1f3fa6;             /* niebieski długopis — kolor główny */
+  --c-ink-hover: #17318a;
+  --c-ink-soft: #e4eafb;
+  --c-highlight: #ffe24a;       /* zakreślacz — główne akcje */
+  --c-highlight-hover: #ffd60a;
+  --c-on-highlight: #2a2300;
+
+  /* pieczątki i stany */
+  --c-stamp-ok: #1f7a43;
+  --c-stamp-bad: #c22f2a;
+  --c-success: #1f7a43;
+  --c-danger: #c22f2a;
+  --c-warning: #a65f00;
+  --c-warning-soft: #fff1cf;
+
+  /* karteczka z ogłoszeniem (zdarzenie rynkowe) */
+  --c-note: #fff19a;
+  --c-note-calm: #dcefff;
+  --c-note-text: #2b2610;
+  --c-tape: rgb(222 210 170 / 0.75);
+
+  /* teczka „POUFNE” (kurtyna prywatności) */
+  --c-folder: #f0d595;
+  --c-folder-edge: #c9a24f;
+
+  /* linijka (suwaki) */
+  --c-ruler: #fdf6d8;
+  --c-ruler-tick: #8d8466;
+
+  /* nagłówek / stopka */
+  --c-header: rgb(255 255 255 / 0.9);
+  --c-header-border: var(--c-ink);
+  --c-footer: transparent;
+
+  /* wykresy */
+  --c-chart-grid: #e2e9f0;
+  --c-chart-axis: #6a7280;
+  --c-chart-zero: #22262e;
+
+  /* kolory zespołów — flamastry */
+  --team-0: #1d4ed8;
+  --team-1: #e8590c;
+  --team-2: #2b8a3e;
+  --team-3: #862e9c;
+  --team-4: #c92a2a;
+  --team-5: #0b7285;
+  --team-6: #a47100;
+  --team-7: #d6336c;
+  --team-ink: #ffffff;
+
+  --shadow-paper: 0 1px 2px rgb(34 38 46 / 0.08), 3px 3px 0 -1px #ffffff, 3px 3px 0 0 var(--c-line);
+  --shadow-lg: 0 24px 60px rgb(34 38 46 / 0.25);
+  --focus-ring: 0 0 0 3px rgb(31 63 166 / 0.4);
+  --chalk-glow: none;
+}
+
+[data-theme="dark"] {
+  --c-bg: #1f3a33;              /* zielona tablica */
+  --c-grid: rgb(240 240 228 / 0.045);
+  --c-margin: transparent;
+  --c-surface: rgb(255 255 255 / 0.035);
+  --c-surface-2: rgb(255 255 255 / 0.06);
+  --c-line: rgb(236 236 224 / 0.28);
+  --c-line-strong: rgb(236 236 224 / 0.55);
+
+  --c-text: #efeee6;            /* kreda */
+  --c-text-muted: #b1c1b9;
+  --c-on-ink: #1a2f29;
+
+  --c-ink: #a9d0f5;             /* niebieska kreda */
+  --c-ink-hover: #c4def8;
+  --c-ink-soft: rgb(169 208 245 / 0.14);
+  --c-highlight: #f3dc6e;       /* żółta kreda */
+  --c-highlight-hover: #f7e690;
+  --c-on-highlight: #1a2f29;
+
+  --c-stamp-ok: #b5e6a6;
+  --c-stamp-bad: #f6a5a0;
+  --c-success: #b5e6a6;
+  --c-danger: #f6a5a0;
+  --c-warning: #f3dc6e;
+  --c-warning-soft: rgb(243 220 110 / 0.12);
+
+  --c-note: #fbe98a;
+  --c-note-calm: #d6ebfb;
+  --c-note-text: #2b2610;
+  --c-tape: transparent;
+
+  --c-folder: rgb(240 213 149 / 0.1);
+  --c-folder-edge: rgb(240 213 149 / 0.7);
+
+  --c-ruler: rgb(255 255 255 / 0.08);
+  --c-ruler-tick: rgb(239 238 230 / 0.6);
+
+  --c-header: #6b4a2e;          /* drewniana rama tablicy */
+  --c-header-border: #4f3520;
+  --c-footer: #5d4028;
+
+  --c-chart-grid: rgb(239 238 230 / 0.12);
+  --c-chart-axis: #b1c1b9;
+  --c-chart-zero: #efeee6;
+
+  /* kolory zespołów — kolorowa kreda */
+  --team-0: #8ec5ff;
+  --team-1: #ffb37a;
+  --team-2: #9fe09f;
+  --team-3: #d9aaf2;
+  --team-4: #ff9d9d;
+  --team-5: #7fdbe8;
+  --team-6: #f2d96b;
+  --team-7: #ffa3c8;
+  --team-ink: #1a2f29;
+
+  --shadow-paper: none;
+  --shadow-lg: 0 24px 60px rgb(0 0 0 / 0.55);
+  --focus-ring: 0 0 0 3px rgb(243 220 110 / 0.6);
+  --chalk-glow: 0 0 1px rgb(255 255 255 / 0.35), 0 0 8px rgb(255 255 255 / 0.08);
+}

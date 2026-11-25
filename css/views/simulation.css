@@ -1,0 +1,59 @@
+/* =====================================================================
+   BizSim Hot-Seat — Widok: liczenie kwartału (taśma kalkulatora)
+   ===================================================================== */
+.simulation {
+  min-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-5);
+  text-align: center;
+}
+
+.simulation__tape {
+  width: min(420px, 100%);
+  padding: var(--sp-4) var(--sp-5) var(--sp-5);
+  background: var(--c-surface);
+  border: 1.5px solid var(--c-line);
+  border-top: 0;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+[data-theme="dark"] .simulation__tape { border: 2px dashed var(--c-line); }
+
+.simulation__steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  font-size: var(--fs-lg);
+  counter-reset: step;
+}
+.simulation__steps li {
+  counter-increment: step;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  border-bottom: 1px dotted var(--c-line-strong);
+  padding-bottom: var(--sp-1);
+  opacity: 0;
+  animation: step-in 260ms var(--ease) forwards;
+  animation-delay: calc(var(--i) * 300ms);
+}
+.simulation__steps li::before {
+  content: counter(step) ".";
+  font-family: var(--font-display);
+  font-weight: var(--fw-black);
+  color: var(--c-ink);
+  min-width: 1.5em;
+}
+.simulation__steps li span { flex: 1; }
+.simulation__steps li::after {
+  content: "✓";
+  color: var(--c-success);
+  font-weight: var(--fw-black);
+}
+@keyframes step-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}

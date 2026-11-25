@@ -1,0 +1,48 @@
+/* =====================================================================
+   BizSim Hot-Seat — Tokeny projektowe (niezależne od motywu)
+   Rozmiary są celowo duże: aplikacja ma być czytelna na projektorze.
+   ===================================================================== */
+:root {
+  /* Typografia */
+  --font-display: "Big Shoulders", "Bahnschrift", "Arial Narrow", sans-serif;
+  --font-sans: "Work Sans", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-md: 1.0625rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.75rem;
+  --fs-2xl: 2.5rem;
+  --fs-3xl: 3.75rem;
+
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-black: 800;
+
+  /* Odstępy — wielokrotności kratki zeszytu (24 px) tam, gdzie to możliwe */
+  --grid: 24px;
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+
+  /* Zaokrąglenia: kartki papieru mają ostre rogi, przyciski lekko zaokrąglone */
+  --radius-paper: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-pill: 999px;
+
+  /* Układ */
+  --container: 1320px;
+  --header-h: 72px;
+  --margin-line: 56px; /* odległość czerwonego marginesu od lewej krawędzi treści */
+
+  /* Animacje */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur: 220ms;
+}

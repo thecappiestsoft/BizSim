@@ -1,0 +1,78 @@
+/* =====================================================================
+   BizSim Hot-Seat — Tabele
+   .table--lobby  = dziennik lekcyjny (linie + czerwony margines po numerze)
+   .table--report = księga rachunkowa (podwójne podkreślenie nagłówka)
+   ===================================================================== */
+.table-wrap {
+  overflow-x: auto;
+  margin: 0 calc(var(--sp-5) * -1);
+  padding: 0 var(--sp-5);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-md);
+}
+
+.table th {
+  text-align: left;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--c-text-muted);
+  padding: var(--sp-2) var(--sp-3);
+  border-bottom: 3px double var(--c-text);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: var(--sp-3);
+  border-bottom: 1px solid var(--c-line);
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child td { border-bottom: 0; }
+
+.table .num { text-align: right; white-space: nowrap; }
+.table .col-num { width: 64px; text-align: center; }
+.table .col-action { text-align: right; }
+
+.table tr.is-bankrupt td { opacity: 0.55; }
+.table tr.is-bankrupt .team-name { text-decoration: line-through; text-decoration-thickness: 2px; }
+
+.team-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-weight: var(--fw-semibold);
+}
+
+.table-note {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+}
+
+.flag {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-left: var(--sp-1);
+}
+.flag .icon { width: 16px; height: 16px; }
+.flag--warn { color: var(--c-warning); }
+
+/* ---------- Dziennik (lobby) ---------- */
+.table--lobby td {
+  padding: var(--sp-4) var(--sp-3);
+  border-bottom-color: var(--c-grid);
+  border-bottom-width: 2px;
+}
+[data-theme="dark"] .table--lobby td { border-bottom-color: var(--c-line); border-bottom-width: 1px; }
+.table--lobby .col-num { border-right: 2px solid var(--c-margin); }
+[data-theme="dark"] .table--lobby .col-num { border-right-color: var(--c-line); }
+
+/* ---------- Księga (raport) ---------- */
+.table--report { font-size: var(--fs-sm); }
+.table--report th,
+.table--report td { padding: var(--sp-2); }
+.table--report .team-cell { white-space: nowrap; }
+.table--report td.strong { font-family: var(--font-display); font-size: var(--fs-lg); }

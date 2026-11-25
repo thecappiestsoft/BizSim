@@ -1,0 +1,31 @@
+/* =====================================================================
+   BizSim Hot-Seat — Fonty (lokalne, licencja SIL OFL — assets/fonts/*-OFL.txt)
+   • Big Shoulders — nagłówki, liczby, pieczątki (wąski krój szyldowy,
+     czytelny z końca sali na projektorze)
+   • Work Sans     — tekst interfejsu
+   Pliki są okrojone do znaków łacińskich + polskich (subset).
+   ===================================================================== */
+@font-face {
+  font-family: "Big Shoulders";
+  src: url("../../assets/fonts/BigShoulders-Regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Big Shoulders";
+  src: url("../../assets/fonts/BigShoulders-Bold.woff") format("woff");
+  font-weight: 700 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Work Sans";
+  src: url("../../assets/fonts/WorkSans-Regular.woff") format("woff");
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Work Sans";
+  src: url("../../assets/fonts/WorkSans-Bold.woff") format("woff");
+  font-weight: 600 900;
+  font-display: swap;
+}

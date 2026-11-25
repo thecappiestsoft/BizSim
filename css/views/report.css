@@ -1,0 +1,34 @@
+/* =====================================================================
+   BizSim Hot-Seat — Widok: raport kwartalny
+   ===================================================================== */
+.report .view-header--row .event-card { margin: var(--sp-2) 0 0; }
+
+.charts-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--sp-5);
+}
+.charts-row .card + .card { margin-top: 0; }
+
+.pie-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.pie-wrap .chart-pie { max-width: 240px; }
+.pie-wrap .legend { justify-content: center; }
+
+.report__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-6);
+  margin-top: var(--sp-6);
+  flex-wrap: wrap;
+}
+.report__footer .event-card { margin-bottom: 0; flex: 1; min-width: 280px; }
+
+@media (max-width: 900px) {
+  .charts-row { grid-template-columns: 1fr; }
+}

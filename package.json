@@ -1,0 +1,12 @@
+{
+  "name": "bizsim-hotseat",
+  "version": "1.0.0",
+  "description": "BizSim Hot-Seat — turowy symulator firmy (Mini-ERP) do gry klasowej na jednym ekranie. Offline, bez zależności.",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build-single-file.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "author": "CappySoft.pl",
+  "license": "UNLICENSED"
+}

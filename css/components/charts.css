@@ -1,0 +1,27 @@
+/* =====================================================================
+   BizSim Hot-Seat — Wykresy SVG (kolory z motywu, kolory zespołów: --team-N)
+   ===================================================================== */
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-sans);
+  overflow: visible;
+}
+.chart-grid { stroke: var(--c-chart-grid); stroke-width: 1; }
+.chart-zero { stroke: var(--c-chart-zero); stroke-width: 2; }
+.chart-axis { fill: var(--c-chart-axis); font-size: 13px; font-variant-numeric: tabular-nums; }
+.chart-label { fill: var(--c-text); font-size: 14px; font-weight: 600; }
+.chart-value { fill: var(--c-text); font-family: var(--font-display); font-size: 20px; font-weight: 800; }
+.chart-value--inside { fill: var(--team-ink); }
+.chart-bar-rect { transition: opacity var(--dur-fast); }
+.chart-bar-rect:hover { opacity: 0.8; }
+.chart-slice { stroke: var(--c-bg); stroke-width: 3; }
+.chart-slice-label { fill: var(--team-ink); font-family: var(--font-display); font-size: 18px; font-weight: 800; }
+.chart-center { fill: var(--c-text); font-family: var(--font-display); font-size: 30px; font-weight: 800; }
+.chart-empty { fill: none; stroke: var(--c-line); stroke-width: 48; }
+.chart-polyline { fill: none; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+.chart-dot { stroke: var(--c-bg); stroke-width: 2; }
+.chart-line { max-height: 380px; }
+[data-theme="dark"] .chart-polyline,
+[data-theme="dark"] .chart-bar-rect { filter: drop-shadow(0 0 1.5px rgb(255 255 255 / 0.25)); }

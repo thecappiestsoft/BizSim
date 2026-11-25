@@ -1,0 +1,174 @@
+/* =====================================================================
+   BizSim Hot-Seat — Pola formularzy, suwaki-linijki, stepper
+   ===================================================================== */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.field__label {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+  color: var(--c-text);
+}
+
+.field__help {
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+}
+
+/* Pole tekstowe jak linia w zeszycie: tylko dolna kreska */
+.input {
+  width: 100%;
+  min-height: 46px;
+  padding: var(--sp-2) var(--sp-1);
+  border: 0;
+  border-bottom: 2px solid var(--c-line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--c-ink);
+  font-weight: var(--fw-semibold);
+  transition: border-color var(--dur-fast) var(--ease);
+}
+.input:hover { border-bottom-color: var(--c-text-muted); }
+.input:focus { border-bottom-color: var(--c-ink); box-shadow: none; outline: none; }
+.input:focus-visible { box-shadow: none; }
+.input::placeholder { color: var(--c-text-muted); font-weight: var(--fw-regular); opacity: 0.8; }
+
+select.input { cursor: pointer; }
+select.input option { color: #22262e; background: #fff; }
+
+.input--num {
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.input--box {
+  border: 1.5px solid var(--c-line-strong);
+  border-radius: var(--radius-sm);
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--c-surface);
+}
+.input--box:focus { border-color: var(--c-ink); }
+
+.number-input {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.number-input .input { width: 130px; }
+.number-input__suffix {
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+  white-space: nowrap;
+}
+
+/* ---------- Suwak = linijka ---------- */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 40px;
+  background: transparent;
+  cursor: pointer;
+}
+.range::-webkit-slider-runnable-track {
+  height: 18px;
+  border: 1px solid var(--c-ruler-tick);
+  border-radius: 2px;
+  background:
+    linear-gradient(90deg, var(--c-ruler-tick) 1px, transparent 1px) 0 0 / 10% 70% repeat-x,
+    linear-gradient(90deg, var(--c-ruler-tick) 1px, transparent 1px) 0 0 / 2% 35% repeat-x,
+    var(--c-ruler);
+}
+.range::-moz-range-track {
+  height: 18px;
+  border: 1px solid var(--c-ruler-tick);
+  border-radius: 2px;
+  background:
+    linear-gradient(90deg, var(--c-ruler-tick) 1px, transparent 1px) 0 0 / 10% 70% repeat-x,
+    linear-gradient(90deg, var(--c-ruler-tick) 1px, transparent 1px) 0 0 / 2% 35% repeat-x,
+    var(--c-ruler);
+}
+/* znacznik: kropka flamastra w kolorze zespołu */
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 30px;
+  height: 30px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--team-color, var(--c-ink));
+  border: 3px solid var(--c-bg);
+  box-shadow: 0 0 0 1.5px var(--team-color, var(--c-ink)), 0 2px 4px rgb(0 0 0 / 0.3);
+}
+.range::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--team-color, var(--c-ink));
+  border: 3px solid var(--c-bg);
+  box-shadow: 0 0 0 1.5px var(--team-color, var(--c-ink)), 0 2px 4px rgb(0 0 0 / 0.3);
+}
+.range:focus-visible { box-shadow: none; }
+.range:focus-visible::-webkit-slider-thumb { box-shadow: var(--focus-ring); }
+.range:focus-visible::-moz-range-thumb { box-shadow: var(--focus-ring); }
+
+/* ---------- Stepper (liczba zespołów) ---------- */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  width: fit-content;
+}
+.stepper__btn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--c-line-strong);
+  border-radius: 50%;
+  background: var(--c-surface);
+  color: var(--c-text);
+}
+.stepper__btn:hover:not(:disabled) { border-color: var(--c-ink); color: var(--c-ink); }
+.stepper__btn:disabled { opacity: 0.3; }
+.stepper__value {
+  min-width: 56px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: var(--fw-black);
+  line-height: 1;
+  color: var(--c-ink);
+}
+
+/* ---------- Przełącznik opcji (checkbox) ---------- */
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  cursor: pointer;
+}
+.check input {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  accent-color: var(--c-ink);
+  flex-shrink: 0;
+}
+.check__text { display: flex; flex-direction: column; }
+.check__title { font-weight: var(--fw-bold); }
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  margin-top: var(--sp-5);
+}
+.form-actions--center { justify-content: center; }

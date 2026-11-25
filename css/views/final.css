@@ -1,0 +1,66 @@
+/* =====================================================================
+   BizSim Hot-Seat — Widok: ranking końcowy (podium ze stosów zeszytów)
+   ===================================================================== */
+.podium {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: var(--sp-4);
+  margin: var(--sp-5) 0 var(--sp-6);
+}
+
+.podium__place {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-1);
+  width: min(230px, 30vw);
+  text-align: center;
+}
+
+.podium__name {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: var(--fw-black);
+  line-height: 1;
+  word-break: break-word;
+}
+.podium__cash {
+  font-weight: var(--fw-bold);
+  color: var(--c-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.podium__block {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  margin-top: var(--sp-2);
+  border: 2px solid var(--c-text);
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+  /* stos zeszytów: poziome grzbiety */
+  background:
+    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.12) 0 2px, transparent 2px 22px),
+    var(--team-color);
+  color: var(--team-ink);
+  animation: rise 600ms var(--ease) both;
+  transform-origin: bottom;
+}
+.podium__rank {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: var(--fw-black);
+}
+
+.podium__place--1 .podium__block { height: 190px; }
+.podium__place--2 .podium__block { height: 135px; animation-delay: 150ms; }
+.podium__place--3 .podium__block { height: 95px; animation-delay: 300ms; }
+.podium__place--1 .podium__name { font-size: 2.4rem; }
+
+@keyframes rise {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+.final .card + .card { margin-top: var(--sp-5); }

@@ -1,0 +1,91 @@
+/* =====================================================================
+   BizSim Hot-Seat — Przyciski
+   --primary  = niebieski długopis (zwykłe akcje)
+   --accent   = zakreślacz (najważniejsza akcja ekranu: „Zakończ kwartał”, „Rozpocznij kwartał”)
+   --ghost    = ołówek (akcje drugorzędne)
+   --danger   = czerwony długopis
+   ===================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  padding: var(--sp-2) var(--sp-4);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+}
+
+.btn--primary {
+  background: var(--c-ink);
+  color: var(--c-on-ink);
+}
+.btn--primary:hover:not(:disabled) {
+  background: var(--c-ink-hover);
+}
+
+/* Zakreślacz: nieregularny kształt jak pociągnięcie markera */
+.btn--accent {
+  background: var(--c-highlight);
+  color: var(--c-on-highlight);
+  border-radius: 14px 4px 16px 5px / 5px 14px 4px 16px;
+  font-family: var(--font-display);
+  font-weight: var(--fw-black);
+  letter-spacing: 0.01em;
+}
+.btn--accent:hover:not(:disabled) {
+  background: var(--c-highlight-hover);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--c-line);
+}
+.btn--ghost:hover:not(:disabled) {
+  background: var(--c-surface-2);
+  border-color: var(--c-line-strong);
+}
+[data-theme="dark"] .app-header .btn--ghost {
+  border-color: rgb(246 234 216 / 0.35);
+  color: #f6ead8;
+}
+[data-theme="dark"] .app-header .btn--ghost:hover {
+  background: rgb(0 0 0 / 0.15);
+}
+
+.btn--danger {
+  background: var(--c-danger);
+  color: var(--c-on-ink);
+}
+
+.btn--sm {
+  min-height: 38px;
+  padding: var(--sp-1) var(--sp-3);
+  font-size: var(--fs-sm);
+}
+.btn--sm .icon { width: 18px; height: 18px; }
+
+.btn--lg {
+  min-height: 56px;
+  padding: var(--sp-3) var(--sp-5);
+  font-size: var(--fs-lg);
+}
+.btn--accent.btn--lg {
+  font-size: 1.6rem;
+  padding: var(--sp-2) var(--sp-6);
+}

@@ -1,0 +1,60 @@
+/* =====================================================================
+   BizSim Hot-Seat — Przełącznik języka PL|EN i motywu (tylko ikony)
+   ===================================================================== */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 2px;
+  font-family: var(--font-display);
+}
+.lang-switch__btn {
+  border: 0;
+  background: transparent;
+  padding: 2px 8px;
+  font-weight: var(--fw-black);
+  font-size: var(--fs-lg);
+  color: inherit;
+  opacity: 0.5;
+  letter-spacing: 0.04em;
+}
+.lang-switch__btn:hover { opacity: 0.85; }
+/* aktywny język zakreślony jak w zeszycie */
+.lang-switch__btn[aria-pressed="true"] {
+  opacity: 1;
+  color: var(--c-on-highlight);
+  background: linear-gradient(transparent 15%, var(--c-highlight) 15%, var(--c-highlight) 85%, transparent 85%);
+}
+.lang-switch__sep {
+  font-size: var(--fs-lg);
+  opacity: 0.45;
+}
+
+/* Motyw: jedna okrągła ikona — słońce w trybie tablicy, księżyc w trybie zeszytu */
+.theme-toggle {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  background: transparent;
+  color: inherit;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  opacity: 0.85;
+}
+.theme-toggle:hover { opacity: 1; }
+
+.theme-toggle__icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: transform 300ms var(--ease), opacity 200ms var(--ease);
+}
+
+[data-theme="light"] .theme-toggle__icon--sun { transform: translateY(100%) rotate(90deg); opacity: 0; }
+[data-theme="light"] .theme-toggle__icon--moon { transform: none; opacity: 1; }
+[data-theme="dark"] .theme-toggle__icon--sun { transform: none; opacity: 1; }
+[data-theme="dark"] .theme-toggle__icon--moon { transform: translateY(-100%) rotate(-90deg); opacity: 0; }

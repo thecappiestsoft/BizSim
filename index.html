@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>BizSim Hot-Seat</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232340a8'/%3E%3Cpath d='M9 22v-5M16 22V10M23 22v-9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+    <!-- Motyw ustawiany przed renderem (brak „mignięcia” jasnego tła) -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('bizsim_theme');
+          if (t !== 'light' && t !== 'dark') {
+            t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- ===== STYLE: kolejność ma znaczenie (fonty → tokeny → motywy → baza → układ → komponenty → widoki) ===== -->
+    <link rel="stylesheet" href="css/base/fonts.css" />
+    <link rel="stylesheet" href="css/base/tokens.css" />
+    <link rel="stylesheet" href="css/base/themes.css" />
+    <link rel="stylesheet" href="css/base/reset.css" />
+    <link rel="stylesheet" href="css/layout/app-shell.css" />
+    <link rel="stylesheet" href="css/components/buttons.css" />
+    <link rel="stylesheet" href="css/components/forms.css" />
+    <link rel="stylesheet" href="css/components/cards.css" />
+    <link rel="stylesheet" href="css/components/tables.css" />
+    <link rel="stylesheet" href="css/components/badges.css" />
+    <link rel="stylesheet" href="css/components/switches.css" />
+    <link rel="stylesheet" href="css/components/modal-toast.css" />
+    <link rel="stylesheet" href="css/components/charts.css" />
+    <link rel="stylesheet" href="css/views/setup.css" />
+    <link rel="stylesheet" href="css/views/lobby.css" />
+    <link rel="stylesheet" href="css/views/curtain.css" />
+    <link rel="stylesheet" href="css/views/decision.css" />
+    <link rel="stylesheet" href="css/views/simulation.css" />
+    <link rel="stylesheet" href="css/views/report.css" />
+    <link rel="stylesheet" href="css/views/final.css" />
+    <link rel="stylesheet" href="css/views/teacher.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#app-main">↓</a>
+
+    <header id="app-header" class="app-header"></header>
+
+    <main id="app-main" class="app-main" tabindex="-1">
+      <noscript>BizSim Hot-Seat wymaga włączonego JavaScriptu. / BizSim Hot-Seat requires JavaScript.</noscript>
+    </main>
+
+    <footer class="app-footer">
+      <p data-i18n="app.footer">© 2026 CappySoft.pl</p>
+    </footer>
+
+    <!-- ===== SKRYPTY: klasyczne <script> (działają także z file://, bez serwera) ===== -->
+    <!-- 1. Rdzeń i dane -->
+    <script src="js/core/sha256.js"></script>
+    <script src="js/data/presets.js"></script>
+    <!-- 2. Silnik symulacji (czyste funkcje) -->
+    <script src="js/engine/events.js"></script>
+    <script src="js/engine/engine.js"></script>
+    <script src="js/engine/factory.js"></script>
+    <!-- 3. Usługi -->
+    <script src="js/services/storage.js"></script>
+    <script src="js/services/preferences.js"></script>
+    <!-- 4. Tłumaczenia -->
+    <script src="js/i18n/i18n.js"></script>
+    <script src="js/i18n/locales/pl.js"></script>
+    <script src="js/i18n/locales/en.js"></script>
+    <!-- 5. Interfejs: narzędzia i komponenty -->
+    <script src="js/ui/dom.js"></script>
+    <script src="js/ui/icons.js"></script>
+    <script src="js/ui/charts.js"></script>
+    <script src="js/ui/components/modal.js"></script>
+    <script src="js/ui/components/toast.js"></script>
+    <script src="js/ui/components/header.js"></script>
+    <script src="js/ui/components/event-card.js"></script>
+    <!-- 6. Widoki maszyny stanów -->
+    <script src="js/ui/views/setup-view.js"></script>
+    <script src="js/ui/views/lobby-view.js"></script>
+    <script src="js/ui/views/curtain-view.js"></script>
+    <script src="js/ui/views/decision-view.js"></script>
+    <script src="js/ui/views/simulation-view.js"></script>
+    <script src="js/ui/views/report-view.js"></script>
+    <script src="js/ui/views/final-view.js"></script>
+    <script src="js/ui/views/teacher-view.js"></script>
+    <!-- 7. Kontroler i start -->
+    <script src="js/app.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

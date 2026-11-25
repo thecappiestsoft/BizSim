@@ -1,0 +1,107 @@
+/* =====================================================================
+   BizSim Hot-Seat — Widok: konfiguracja gry
+   ===================================================================== */
+.setup { max-width: 1000px; }
+
+.setup__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+}
+
+.setup__row {
+  display: grid;
+  grid-template-columns: auto minmax(200px, 280px);
+  gap: var(--sp-6);
+  align-items: end;
+}
+
+.scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+
+/* Scenariusz = fiszka. Wybrana fiszka dostaje pieczątkę. */
+.scenario {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-4);
+  border: 2px solid var(--c-line);
+  border-radius: var(--radius-paper);
+  background:
+    linear-gradient(var(--c-surface), var(--c-surface)) padding-box;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.scenario::after {
+  /* czerwona linia nagłówka fiszki */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 64px;
+  border-top: 2px solid var(--c-margin);
+  opacity: 0.6;
+}
+.scenario:hover { border-color: var(--c-line-strong); }
+.scenario.is-selected {
+  border-color: var(--c-ink);
+  box-shadow: 0 0 0 1px var(--c-ink);
+}
+.scenario:has(input:focus-visible) { box-shadow: var(--focus-ring); }
+.scenario input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.scenario__icon { font-size: 2.1rem; line-height: 1; height: 44px; }
+.scenario__name {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: var(--fw-black);
+  line-height: 1;
+  margin-top: var(--sp-3);
+}
+.scenario__desc { font-size: var(--fs-sm); color: var(--c-text-muted); flex: 1; }
+.scenario__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-3);
+  margin-top: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+}
+.scenario__meta strong { color: var(--c-text); }
+.scenario__stamp {
+  position: absolute;
+  top: 12px;
+  right: 10px;
+  font-size: 1rem;
+}
+
+.team-names {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3) var(--sp-5);
+}
+.team-names__item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+/* nazwy zespołów jak wpisy w liniaturze */
+.team-names__item .input {
+  border-width: 0 0 2px;
+  border-radius: 0;
+  background: transparent;
+  padding-left: 2px;
+  font-weight: var(--fw-semibold);
+}
+
+@media (max-width: 760px) {
+  .scenario-grid, .team-names { grid-template-columns: 1fr; }
+  .setup__row { grid-template-columns: 1fr; gap: var(--sp-4); }
+}

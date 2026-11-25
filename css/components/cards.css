@@ -1,0 +1,176 @@
+/* =====================================================================
+   BizSim Hot-Seat — Kartki, statystyki, wyniki, baner, karteczka zdarzenia
+   Jasny motyw: kartka papieru leżąca na stosie (podwójny brzeg).
+   Ciemny motyw: ramka narysowana kredą.
+   ===================================================================== */
+.card {
+  position: relative;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-paper);
+  padding: var(--sp-5);
+  box-shadow: var(--shadow-paper);
+}
+[data-theme="dark"] .card {
+  border: 2px solid var(--c-line);
+  border-radius: 10px 4px 12px 5px / 5px 12px 4px 10px;
+}
+
+.card + .card,
+.card + .charts-row,
+.charts-row + .card {
+  margin-top: var(--sp-6);
+}
+
+.card--sub {
+  padding: var(--sp-4);
+}
+
+.card__title {
+  font-size: var(--fs-xl);
+  margin-bottom: var(--sp-4);
+}
+
+/* ---------- Statystyki zespołu ---------- */
+.stats {
+  display: grid;
+  gap: var(--sp-4) var(--sp-5);
+}
+.stats--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: var(--sp-2);
+  border-bottom: 1px dashed var(--c-line);
+}
+.stat__label {
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+}
+.stat__value {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  line-height: 1.1;
+}
+.stat.is-good .stat__value { color: var(--c-success); }
+.stat.is-bad .stat__value { color: var(--c-danger); }
+.stat.is-good, .stat.is-bad { color: inherit; }
+
+/* ---------- Wyniki kwartału (liczby wypisane na tablicy, bez pudełek) ---------- */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: var(--sp-6);
+  border-top: 2px solid var(--c-text);
+  border-bottom: 2px solid var(--c-text);
+}
+.kpi {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0;
+  padding: var(--sp-3) var(--sp-4);
+}
+.kpi + .kpi { border-left: 1px solid var(--c-line); }
+.kpi__label {
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+}
+.kpi__value {
+  font-family: var(--font-display);
+  font-size: 3.25rem;
+  font-weight: var(--fw-black);
+  line-height: 1;
+  color: var(--c-ink);
+  text-shadow: var(--chalk-glow);
+}
+@media (max-width: 860px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi:nth-child(3) { border-left: 0; }
+  .kpi:nth-child(n + 3) { border-top: 1px solid var(--c-line); }
+}
+
+/* ---------- Baner (autozapis) ---------- */
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+  padding: var(--sp-4) var(--sp-5);
+  margin-bottom: var(--sp-6);
+  border: 2px dashed var(--c-ink);
+  background: var(--c-ink-soft);
+}
+.banner__text { display: flex; flex-direction: column; }
+.banner__actions { display: flex; gap: var(--sp-2); }
+
+/* ---------- Karteczka z ogłoszeniem (zdarzenie rynkowe) ---------- */
+.event-card {
+  position: relative;
+  display: flex;
+  gap: var(--sp-4);
+  align-items: flex-start;
+  max-width: 560px;
+  padding: var(--sp-5) var(--sp-5) var(--sp-4);
+  background: var(--c-note);
+  color: var(--c-note-text);
+  transform: rotate(-0.8deg);
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.08), 0 10px 18px -12px rgb(0 0 0 / 0.45);
+  margin-bottom: var(--sp-6);
+}
+.event-card--stable { background: var(--c-note-calm); }
+/* taśma klejąca (zeszyt) */
+.event-card::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 96px;
+  height: 22px;
+  transform: translateX(-50%) rotate(2deg);
+  background: var(--c-tape);
+}
+/* magnes (tablica) */
+[data-theme="dark"] .event-card::before {
+  width: 22px;
+  height: 22px;
+  top: -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff8a80, #c62828 70%);
+  box-shadow: 0 2px 3px rgb(0 0 0 / 0.4);
+}
+.event-card--compact {
+  margin-bottom: 0;
+  padding: var(--sp-4) var(--sp-4) var(--sp-3);
+  max-width: 420px;
+  transform: rotate(1deg);
+}
+.event-card__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  flex-shrink: 0;
+}
+.event-card--compact .event-card__icon { width: 32px; height: 32px; }
+.event-card--compact .event-card__icon .icon { width: 16px; height: 16px; }
+.event-card__label {
+  font-size: var(--fs-sm);
+  opacity: 0.75;
+}
+.event-card__title {
+  font-size: var(--fs-xl);
+  text-shadow: none;
+}
+.event-card__desc { margin-top: var(--sp-1); }
+.event-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+}
