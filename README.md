@@ -1,5 +1,7 @@
 # BizSim Hot-Seat — Turowy Symulator Firmy (Mini-ERP)
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [BizSim na CappySoft.pl](https://cappysoft.pl/2026/11/17/bizsim/)
+
 Moduł 1/3 · architektura offline-first · © 2026 CappySoft.pl
 
 Aplikacja do rozgrywek klasowych na jednym ekranie (tablica interaktywna / projektor).
