@@ -23,3 +23,4 @@ body.is-guest > :not(#guest):not(dialog):not([class*='toast']) { display: none !
 #guest .g-teams { display: grid; gap: var(--sp-3); margin-top: var(--sp-4); max-width: 520px; }
 #guest .g-teams .btn { justify-content: flex-start; min-height: 58px; white-space: normal; text-align: left; }
 #guest .g-note { margin: var(--sp-3) var(--sp-4) 0; padding: var(--sp-3); border-radius: 8px; background: var(--c-warning-soft); color: var(--c-warning); }
+@media (max-width: 360px) { #guest > main { padding: var(--sp-3) 4px; } }
