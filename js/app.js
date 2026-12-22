@@ -99,6 +99,7 @@
       teacher: app.teacher ? { ...app.teacher, canUndo: app.undoStack.length > 0 } : null,
       actions,
     });
+    BizSim.Room.afterRender(container);
     if (!opts || !opts.keepScroll) root.scrollTo(0, 0);
     I18n.applyToDom(document);
   }
@@ -505,8 +506,22 @@
       return undefined;
     });
 
+    BizSim.Room.boot(app);
     render();
   }
 
-  BizSim.App = { init, VIEW, _state: app, actions };
+  /** Decyzje z urządzenia zespołu: bez zmiany ekranu, jeśli ktoś właśnie wypełnia formularz przy komputerze. */
+  function submitRemote(teamId, decisions) {
+    const team = app.game && !app.busy && app.game.phase === VIEW.DECISION_PHASE && app.game.teams.find((tm) => tm.id === teamId);
+    if (!team || team.bankrupt) return false;
+    team.currentDecisions = { ...Engine.sanitizeDecisions(team, decisions, app.game.config), submitted: true };
+    persist();
+    if (app.ui.view === VIEW.DECISION_PHASE && app.ui.sub === 'lobby') {
+      app.ui.justStamped = team.id;
+      render({ keepScroll: true });
+    } else BizSim.Room.publish();
+    return true;
+  }
+
+  BizSim.App = { init, VIEW, _state: app, actions, submitRemote, refresh: () => render({ keepScroll: true }) };
 })(typeof window !== 'undefined' ? window : globalThis);

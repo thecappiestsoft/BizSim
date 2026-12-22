@@ -5,7 +5,7 @@
 Moduł 1/3 · architektura offline-first · © 2026 CappySoft.pl
 
 Aplikacja do rozgrywek klasowych na jednym ekranie (tablica interaktywna / projektor).
-Działa w 100% w przeglądarce: bez serwera, bez bazy danych, bez CDN i bez zależności npm.
+Działa w przeglądarce: bez własnego serwera, bez bazy danych, bez CDN i bez zależności npm.
 
 ---
 
@@ -66,6 +66,16 @@ Uwagi:
   - **Zdarzenia**: ręczny wybór zdarzenia na bieżący kwartał; losowanie zdarzeń włączone lub wyłączone.
   - **Gra**: liczba kwartałów (także wydłużenie zakończonej gry), widoczność kalkulatora progu rentowności i podpowiedzi o popycie, PIN, odblokowanie decyzji wszystkich zespołów, **cofnięcie ostatniego kwartału** (do 5 kroków wstecz, tylko w bieżącej sesji przeglądarki).
 
+## Urządzenia zespołów (dodatek)
+
+„Otwórz pokój” na ekranie startowym albo w lobby. Każdy zespół dołącza kodem lub QR ze swojego telefonu albo laptopa i wypełnia ten sam formularz co przy komputerze, równocześnie z innymi. Zespół bez urządzenia nadal podchodzi do komputera, a oba sposoby można łączyć w jednym kwartale.
+
+- Finanse i decyzje zespołu dostają tylko jego urządzenia. Na wspólnym ekranie widać jedynie pieczątkę GOTOWY.
+- Zespół wybiera się raz. Potem może go zmienić tylko osoba prowadząca („Pokaż kod” → „Osoby i zespoły”).
+- Do końca kwartału decyzje można poprawić. Decyzje z innego kwartału są odrzucane.
+- Losowe pseudonimy, bez kont. Treść jest szyfrowana, a serwery pośredniczące widzą tylko zaszyfrowane dane. Tylko ten dodatek wymaga internetu.
+- Połączenie: [KapiRoom](https://github.com/thecappiestsoft/KapiRoom) (`js/kapi-room.js`, kopia modułu, nie zmieniać tutaj), obsługa w `js/room.js`. Test w przeglądarce: `node tools/room-test.js` (Chrome albo Edge).
+
 ## Wygląd
 
 Motyw jasny to **zeszyt w kratkę**: czerwony margines, niebieski długopis, zakreślacz dla najważniejszych przycisków, suwaki w postaci linijek.
@@ -118,6 +128,8 @@ bizsim-hotseat/
 │   │   ├── charts.js             # wykresy SVG: bar / pie / line
 │   │   ├── components/           # header, modal, toast, event-card
 │   │   └── views/                # setup, lobby, curtain, decision, simulation, report, final, teacher
+│   ├── kapi-room.js              # moduł połączenia (kopia z repozytorium KapiRoom)
+│   ├── room.js                   # urządzenia zespołów
 │   ├── app.js                    # kontroler + maszyna stanów + akcje
 │   └── main.js                   # start aplikacji
 ├── tests/engine.test.js          # testy jednostkowe (node:test)
