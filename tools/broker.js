@@ -6,7 +6,7 @@ const http = require('http'), crypto = require('crypto');
 const vlen = n => { const o = []; do { let b = n % 128; n = Math.floor(n / 128); if (n) b |= 128; o.push(b); } while (n); return Buffer.from(o); };
 function start(port = 0, opt = {}) {
   const subs = new Map(), socks = new Set(), stats = { conns: 0, in: 0, out: 0, bytesIn: 0, bytesOut: 0, max: 0 }, log = opt.log || null;
-  const srv = http.createServer((q, r) => { r.writeHead(200); r.end('KapiRoom broker'); });
+  const srv = http.createServer((q, r) => { r.writeHead(200); r.end('CappyRoom broker'); });
   srv.on('upgrade', (req, s) => {
     s.write('HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Protocol: mqtt\r\nSec-WebSocket-Accept: ' + crypto.createHash('sha1').update(req.headers['sec-websocket-key'] + '258EAFA5-E914-47DA-95CA-C5AB0DC85B11').digest('base64') + '\r\n\r\n');
     s.setNoDelay(true); socks.add(s); stats.conns++; let wb = Buffer.alloc(0), mb = Buffer.alloc(0); const mine = new Set();

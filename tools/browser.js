@@ -32,7 +32,7 @@ async function browser(ROOT, { broker = true } = {}) {
     await go(url); return { ev, until, shot, wide, size, click, go, reload, ctx: c };
   };
   const base = `http://127.0.0.1:${web.address().port}/`;
-  /** uczeń: osobna przeglądarka, wejście z linku, przycisk „Dołącz” w gotowym formularzu KapiRoom */
+  /** uczeń: osobna przeglądarka, wejście z linku, przycisk „Dołącz” w gotowym formularzu CappyRoom */
   const pupil = async (link, ctx) => { const t = await tab(link, ctx); await t.until(`[...document.querySelectorAll('div')].some(d=>d.shadowRoot&&d.shadowRoot.querySelector('button.go'))`); await t.ev(`[...document.querySelectorAll('div')].find(d=>d.shadowRoot&&d.shadowRoot.querySelector('button.go')).shadowRoot.querySelector('button.go').click()`); return t; };
   return { tab, pupil, errors, base, page: (f, x = '') => `${base}${f}?${B ? 'broker=' + B.port : ''}${x}`, file: f => require('url').pathToFileURL(path.join(ROOT, f)).href, close: async () => { ch.kill(); web.close(); web.closeAllConnections && web.closeAllConnections(); await wait(500); try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 }); } catch (e) { } } };
 }

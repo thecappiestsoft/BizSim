@@ -1,11 +1,11 @@
-/* KapiRoom 1.1 – pokoje klasowe bez kont i bez własnego serwera, w jednym pliku bez zależności.
+/* CappyRoom 1.1 – pokoje klasowe bez kont i bez własnego serwera, w jednym pliku bez zależności.
    Prowadzący (rzutnik) jest źródłem prawdy; uczestnicy dołączają kodem, linkiem albo kodem QR.
    Treść jest szyfrowana między przeglądarkami. Publiczne brokery MQTT widzą tylko szyfrogramy, a gdy sieć pozwala,
    dane idą bezpośrednio (WebRTC). Opis API, modelu bezpieczeństwa i ograniczeń: README.md.
-   Klient MQTT i pomysł z przekaźnikiem: KapiPlanner; generator QR: CappyCad (oba CappySoft.pl, MIT).
+   Klient MQTT i pomysł z przekaźnikiem: CappyPlanner; generator QR: CappyCad (oba CappySoft.pl, MIT).
    Licencja MIT. © 2026 CappySoft.pl */
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(); else root.KapiRoom = factory();
+  if (typeof module === 'object' && module.exports) module.exports = factory(); else root.CappyRoom = factory();
 })(typeof self !== 'undefined' ? self : globalThis, function () {
 'use strict';
 const VERSION = '1.1.0';
@@ -86,7 +86,7 @@ class Emitter {
   /** nasłuch; zwraca funkcję, która go wyłącza */
   on(ev, fn) { for (const e of ev.split(' ')) { if (!this._l.has(e)) this._l.set(e, new Set()); this._l.get(e).add(fn); } return () => this.off(ev, fn); }
   off(ev, fn) { for (const e of ev.split(' ')) { const s = this._l.get(e); if (s) s.delete(fn); } }
-  emit(ev, arg) { const s = this._l.get(ev); if (s) for (const fn of [...s]) { try { fn(arg); } catch (e) { console.error('KapiRoom:', ev, e); } } }
+  emit(ev, arg) { const s = this._l.get(ev); if (s) for (const fn of [...s]) { try { fn(arg); } catch (e) { console.error('CappyRoom:', ev, e); } } }
 }
 /** zegar, który nie zwalnia w karcie schowanej w tle (Worker); gdy Worker niedostępny – zwykły interwał */
 function ticker(ms, fn) {
@@ -100,7 +100,7 @@ function ticker(ms, fn) {
   const iv = setInterval(fn, ms); return () => clearInterval(iv);
 }
 /** zadania asynchroniczne po kolei, żeby wiadomości się nie wyprzedzały */
-const serial = () => { let p = Promise.resolve(); return fn => (p = p.then(fn).catch(e => { if (!e || !/^(Operation|Data|Syntax)Error$/.test(e.name)) console.warn('KapiRoom:', e); })); };
+const serial = () => { let p = Promise.resolve(); return fn => (p = p.then(fn).catch(e => { if (!e || !/^(Operation|Data|Syntax)Error$/.test(e.name)) console.warn('CappyRoom:', e); })); };
 
 /* ============ kryptografia ============ */
 const EC = { name: 'ECDH', namedCurve: 'P-256' }, DS = { name: 'ECDSA', namedCurve: 'P-256' }, SG = { name: 'ECDSA', hash: 'SHA-256' };
@@ -812,7 +812,7 @@ class Host extends Emitter {
   _unique(n, me) { const t = new Set([...this._people.values()].filter(p => p !== me).map(p => p.nick && p.nick.toLowerCase())); let k = n; for (let i = 2; t.has(k.toLowerCase()); i++) k = n + ' ' + i; return k; }
   _smallest() { const c = new Map(this._teams.map(t => [t.id, 0])); for (const p of this._people.values()) if (c.has(p.team)) c.set(p.team, c.get(p.team) + 1); return [...c].sort((a, b) => a[1] - b[1])[0][0]; }
   _view(p) { return { id: p.id, nick: p.nick, want: p.want, team: p.team, pilot: p.pilot, role: this._roleOf(p), online: p.on, version: p.ver || '', via: dcOpen(p) ? 'p2p' : 'relay', data: p.data }; }
-  _need(id) { const p = this._people.get(id); if (!p) throw new Error('KapiRoom: nie ma uczestnika ' + id); return p; }
+  _need(id) { const p = this._people.get(id); if (!p) throw new Error('CappyRoom: nie ma uczestnika ' + id); return p; }
 
   /* ---- API: pokój ---- */
   /** kod do pokazania na rzutniku, np. K7MX-4QTR */
@@ -879,7 +879,7 @@ class Host extends Emitter {
   /* ---- API: głosowanie ---- */
   /** { question, options: [{ id, text, ... }], seconds, anonymous, pick, allowChange, autoClose, meta, validate(osoba, wybór) } */
   openRound(o) {
-    if (this._round && this._round.open) this.closeRound('replaced'); const opts = (o.options || []).map((x, i) => (typeof x === 'object' ? Object.assign({}, clone(x), { id: String(x.id != null ? x.id : i) }) : { id: String(i), text: String(x) })); if (opts.length < 2 || new Set(opts.map(x => x.id)).size !== opts.length) throw new Error('KapiRoom: runda potrzebuje co najmniej dwóch odpowiedzi o różnych id');
+    if (this._round && this._round.open) this.closeRound('replaced'); const opts = (o.options || []).map((x, i) => (typeof x === 'object' ? Object.assign({}, clone(x), { id: String(x.id != null ? x.id : i) }) : { id: String(i), text: String(x) })); if (opts.length < 2 || new Set(opts.map(x => x.id)).size !== opts.length) throw new Error('CappyRoom: runda potrzebuje co najmniej dwóch odpowiedzi o różnych id');
     this._round = { id: b64(rnd(6)), question: o.question == null ? '' : clone(o.question), options: opts, open: true, startedAt: Date.now(), endsAt: o.seconds ? Date.now() + o.seconds * 1000 : 0, anonymous: !!o.anonymous, pick: Math.max(1, Math.min(opts.length, o.pick || 1)), allowChange: !o.anonymous && o.allowChange !== false, autoClose: !!o.autoClose, meta: clone(o.meta), result: null, votes: new Map(), voted: new Set(), tally: {}, why: '', validate: o.validate || null };
     this._touch('v'); this.emit('round', this.round); return this.round;
   }

@@ -74,7 +74,7 @@ Uwagi:
 - Zespół wybiera się raz. Potem może go zmienić tylko osoba prowadząca („Pokaż kod” → „Osoby i zespoły”).
 - Do końca kwartału decyzje można poprawić. Decyzje z innego kwartału są odrzucane.
 - Losowe pseudonimy, bez kont. Treść jest szyfrowana, a serwery pośredniczące widzą tylko zaszyfrowane dane. Tylko ten dodatek wymaga internetu.
-- Połączenie: [KapiRoom](https://github.com/thecappiestsoft/KapiRoom) (`js/kapi-room.js`, kopia modułu, nie zmieniać tutaj), obsługa w `js/room.js`. Test w przeglądarce: `node tools/room-test.js` (Chrome albo Edge).
+- Połączenie: [CappyRoom](https://github.com/thecappiestsoft/CappyRoom) (`js/kapi-room.js`, kopia modułu, nie zmieniać tutaj), obsługa w `js/room.js`. Test w przeglądarce: `node tools/room-test.js` (Chrome albo Edge).
 
 ## Wygląd
 
@@ -128,7 +128,7 @@ bizsim-hotseat/
 │   │   ├── charts.js             # wykresy SVG: bar / pie / line
 │   │   ├── components/           # header, modal, toast, event-card
 │   │   └── views/                # setup, lobby, curtain, decision, simulation, report, final, teacher
-│   ├── kapi-room.js              # moduł połączenia (kopia z repozytorium KapiRoom)
+│   ├── kapi-room.js              # moduł połączenia (kopia z repozytorium CappyRoom)
 │   ├── room.js                   # urządzenia zespołów
 │   ├── app.js                    # kontroler + maszyna stanów + akcje
 │   └── main.js                   # start aplikacji

@@ -4,12 +4,12 @@
  * Każdy zespół dołącza kodem albo QR i wypełnia swój formularz u siebie, równocześnie z innymi.
  * Dane firmy (gotówka, reputacja, poprzedni kwartał) dostają tylko urządzenia tego zespołu.
  * Bez pokoju gra działa jak dotąd, a oba sposoby można łączyć.
- * Połączenie: js/kapi-room.js (kopia modułu KapiRoom — nie zmieniać tutaj).
+ * Połączenie: js/kapi-room.js (kopia modułu CappyRoom — nie zmieniać tutaj).
  */
 (function (root) {
   'use strict';
   const BizSim = (root.BizSim = root.BizSim || {});
-  const KR = root.KapiRoom;
+  const KR = root.CappyRoom;
   const { html, mount, $ } = BizSim.Dom;
   const { t, money, num, pct } = BizSim.I18n;
   const { Engine, Charts, Toast, Views, I18n } = BizSim;
@@ -30,7 +30,7 @@
     return o;
   }
   const problem = () => (KR ? KR.support() : 'unsupported');
-  const problemText = () => (KR ? KR.errorText(problem(), I18n.getLang()) : 'KapiRoom');
+  const problemText = () => (KR ? KR.errorText(problem(), I18n.getLang()) : 'CappyRoom');
   const showError = (e) => Toast.show(KR.errorText(e, I18n.getLang()), 'error');
   const online = () => (host ? host.people.filter((p) => p.online && !p.pilot) : []);
 
