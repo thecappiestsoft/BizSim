@@ -19,6 +19,7 @@ Błędy WCAG w axe przed i po poprawkach: 18 → 0. Liczone łącznie na wszystk
 - [x] Kontrast sprawdzony w każdym motywie i każdej skórce (1.4.3)
 - [x] Wykresy mają opis z nazwą i wartościami (1.1.1)
 - [x] Nie ma limitu czasu na decyzje (2.2.1)
+- [x] Formularz decyzji mieści się na 320 px także przy dużych odstępach tekstu (1.4.12)
 
 ## Do zrobienia
 
