@@ -8,7 +8,7 @@
   if (typeof module === 'object' && module.exports) module.exports = factory(); else root.CappyRoom = factory();
 })(typeof self !== 'undefined' ? self : globalThis, function () {
 'use strict';
-const VERSION = '1.1.0';
+const VERSION = '1.1.1';
 /** wersje z tym samym numerem protokołu mogą być w jednym pokoju; ramki WHO i HOST mają stały układ, żeby niezgodność dało się rozpoznać */
 const PROTO = 1;
 const DEFAULTS = {
@@ -1042,11 +1042,11 @@ const TXT = {
 const CSS = `:host{display:block;font:var(--kr-font,16px/1.45 system-ui,sans-serif);color:var(--kr-fg,#1d2a30)}*{box-sizing:border-box}[hidden]{display:none!important}
 .box{background:var(--kr-bg,#fff);border:var(--kr-border,1px solid #cfd8dc);border-radius:var(--kr-radius,14px);padding:clamp(14px,3vw,24px);container-type:inline-size}
 button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:calc(var(--kr-radius,14px)*.6);border:2px solid var(--kr-accent,#14586b);background:transparent;padding:8px 14px}button{cursor:pointer;font-weight:600}button.go{background:var(--kr-accent,#14586b);color:var(--kr-accent-fg,#fff)}button:disabled{opacity:.55;cursor:default}
-:focus-visible{outline:3px solid var(--kr-focus,#e08a00);outline-offset:2px}.muted{color:var(--kr-muted,#51626b)}.err{color:var(--kr-error,#a3201d);font-weight:600;min-height:1.45em;margin:8px 0 0}
+:focus-visible{outline:3px solid var(--kr-focus,#9a5300);outline-offset:2px}.muted{color:var(--kr-muted,#51626b)}.err{color:var(--kr-error,#a3201d);font-weight:600;min-height:1.45em;margin:8px 0 0}
 .host{display:flex;gap:clamp(14px,4cqi,36px);align-items:center;flex-wrap:wrap}.qr{border:0;padding:0;background:none;line-height:0;flex:0 0 auto}.qr svg{width:min(var(--kr-qr,220px),70vw);height:auto;border-radius:8px}.txt{flex:1 1 220px;min-width:0}
 .code{font:700 clamp(30px,11cqi,72px)/1.1 ui-monospace,Consolas,monospace;letter-spacing:.03em;white-space:nowrap}.addr{font-size:1.25em;font-weight:700;overflow-wrap:anywhere}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
 form{display:grid;gap:12px}label{display:grid;gap:4px;font-weight:600}input{width:100%;font-size:18px}input.c{font:700 clamp(24px,10cqi,40px)/1.2 ui-monospace,Consolas,monospace;letter-spacing:.06em;text-align:center;text-transform:uppercase;padding:12px 6px}label small{font-weight:400}
-ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}li{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--kr-line,#dde5e8);padding-bottom:8px}li b{flex:1 1 150px;overflow-wrap:anywhere}li.off b{opacity:.55}li .ask{flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap;align-items:center}li button,li select{min-height:40px;padding:4px 10px;font-size:.92em}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}li{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--kr-line,#dde5e8);padding-bottom:8px}li b{flex:1 1 150px;overflow-wrap:anywhere}li.off b{opacity:.8;font-style:italic}li .ask{flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap;align-items:center}li button,li select{min-height:40px;padding:4px 10px;font-size:.92em}
 dialog{border:0;border-radius:18px;padding:clamp(14px,3vmin,32px);background:#fff;color:#111;text-align:center;max-width:96vw;max-height:96vh}dialog::backdrop{background:rgba(0,0,0,.75)}dialog svg{width:min(68vmin,90vw);height:auto;display:block;margin:auto}dialog .code{font-size:clamp(34px,11vmin,120px)}`;
 const h = (tag, attrs, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs || {})) { if (k === 'on') for (const [n, f] of Object.entries(v)) e.addEventListener(n, f); else if (v === true) e.setAttribute(k, ''); else if (v !== false && v != null) e.setAttribute(k, v); } e.append(...kids.filter(x => x != null && x !== false)); return e; };
 function shell(el) { const w = document.createElement('div'), root = w.attachShadow({ mode: 'open' }), st = document.createElement('style'), box = h('div', { class: 'box', part: 'box' }); st.textContent = CSS; root.append(st, box); el.replaceChildren(w); return { w, root, box }; }
@@ -1081,13 +1081,14 @@ const UI = {
   /** formularz dołączania. cfg: ustawienia jak dla join; opcje: lang, nick (true), hash (true: bierze kod z adresu), onJoin(room), onCode(text) zamiast dołączania */
   join(el, cfg, o = {}) {
     const lang = o.lang || (cfg && cfg.lang) || DEFAULTS.lang, L = Object.assign({}, TXT[lang] || TXT.pl, o.texts), { w, box } = shell(el); let link = o.hash === false || typeof location === 'undefined' ? null : parseJoin(location.hash) && location.hash, busy = false;
-    const code = h('input', { class: 'c', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', enterkeyhint: 'go', maxlength: 400, placeholder: 'XXXX-XXXX', 'aria-describedby': 'e' }), nick = h('input', { maxlength: 24, autocomplete: 'off', enterkeyhint: 'go' }), err = h('p', { class: 'err', role: 'alert', id: 'e' }), go = h('button', { class: 'go' }, o.button || L.join); if (link) code.value = formatCode(parseJoin(link).code);
+    const code = h('input', { class: 'c', 'aria-invalid': 'false', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', enterkeyhint: 'go', maxlength: 400, placeholder: 'XXXX-XXXX', 'aria-describedby': 'e' }), nick = h('input', { maxlength: 24, autocomplete: 'off', enterkeyhint: 'go' }), err = h('p', { class: 'err', role: 'alert', id: 'e' }), go = h('button', { class: 'go' }, o.button || L.join); if (link) code.value = formatCode(parseJoin(link).code);
     code.addEventListener('input', () => { err.textContent = ''; const v = code.value; if (/kr=/.test(v)) { const p = parseJoin(v); if (p) { link = v; code.value = formatCode(p.code); } return; } link = null; const c = v.toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 8); if (/[01OI]/.test(c)) err.textContent = L.bad; if (code.selectionStart === v.length) code.value = c.length > 4 ? formatCode(c) : c; });
     const submit = async () => {
       if (busy) return; const p = parseJoin(code.value); if (!p) { err.textContent = L.bad; code.focus(); return; } const l = link && parseJoin(link), text = l && l.code === p.code ? link : code.value; busy = go.disabled = true; go.textContent = L.joining; err.textContent = '';
       try { if (o.onCode) await o.onCode(text); else { const r = await Guest.join(text, Object.assign({}, cfg, o.nick === false ? {} : { nick: nick.value })); if (o.onJoin) o.onJoin(r); } } catch (e) { err.textContent = errorText(e, lang); if (!(e && e.code)) console.error(e); } busy = go.disabled = false; go.textContent = o.button || L.join;
     };
     box.append(h('form', { novalidate: true, on: { submit: e => { e.preventDefault(); submit(); } } }, h('label', {}, L.code, code), o.nick === false ? null : h('label', {}, L.nick, nick, h('small', { class: 'muted' }, L.nickHint)), go, err)); if (o.focus !== false) (link && o.nick !== false ? nick : code).focus({ preventScroll: true });
+    new MutationObserver(() => code.setAttribute('aria-invalid', String(!!err.textContent))).observe(err, { childList: true, characterData: true, subtree: true }); // błąd w polu kodu słyszy też czytnik ekranu
     return { submit, error: t => { err.textContent = t || ''; }, destroy() { w.remove(); } };
   },
 };
