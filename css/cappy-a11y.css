@@ -1,0 +1,10 @@
+/* cappy-a11y v1 – wspólna warstwa */
+.a11y-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+h1:focus, h2:focus { outline: none; }
+.a11y-skok { position: fixed; left: 8px; top: 8px; z-index: 99; padding: 10px 16px; border-radius: 8px; background: #fff; color: #111; font-weight: 700; } .a11y-skok:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+main:focus, [role=main]:focus { outline: none; }
+th { position: relative; }
+/* kontrast (1.4.3) */
+.lang-switch__btn, .header__topic { opacity: 1; } html { scroll-padding: 90px 0; }
+/* 320 px (1.4.10) */
+@media (max-width: 560px) { .toolbar { flex-wrap: wrap; } .toolbar__sep { display: none; } :has(> .table) { overflow-x: auto; } .team-sheet, .team-sheet * { min-width: 0; max-width: 100%; } .btn { white-space: normal; } .slider-row, .slider-row__head, .slider-row__label, .slider-row__value { min-width: 0; flex-wrap: wrap; white-space: normal; overflow-wrap: anywhere; } .decision__form, .decision__form * { max-width: 100%; overflow-wrap: anywhere; min-width: 0; } .calc__row dt, .calc__row dd { white-space: normal; max-width: 100%; } .calc, .calc__row, .calc__row > *, .folder { min-width: 0; flex-wrap: wrap; overflow-wrap: anywhere; } :has(> .team-sheet) { grid-template-columns: minmax(0, 1fr) !important; } }
