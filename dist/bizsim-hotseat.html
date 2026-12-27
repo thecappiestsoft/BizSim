@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>BizSim Hot-Seat</title>
+<meta name="cappy-a11y" content="v1">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232340a8'/%3E%3Cpath d='M9 22v-5M16 22V10M23 22v-9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
 
     <!-- Motyw ustawiany przed renderem (brak „mignięcia” jasnego tła) -->
@@ -2230,6 +2231,19 @@ body.is-guest > :not(#guest):not(dialog):not([class*='toast']) { display: none !
 #guest .g-teams .btn { justify-content: flex-start; min-height: 58px; white-space: normal; text-align: left; }
 #guest .g-note { margin: var(--sp-3) var(--sp-4) 0; padding: var(--sp-3); border-radius: 8px; background: var(--c-warning-soft); color: var(--c-warning); }
 @media (max-width: 360px) { #guest > main { padding: var(--sp-3) 4px; } }
+
+</style>
+<style data-src="css/cappy-a11y.css">
+/* cappy-a11y v1 – wspólna warstwa */
+.a11y-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+h1:focus, h2:focus { outline: none; }
+.a11y-skok { position: fixed; left: 8px; top: 8px; z-index: 99; padding: 10px 16px; border-radius: 8px; background: #fff; color: #111; font-weight: 700; } .a11y-skok:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+main:focus, [role=main]:focus { outline: none; }
+th { position: relative; }
+/* kontrast (1.4.3) */
+.lang-switch__btn, .header__topic { opacity: 1; } html { scroll-padding: 90px 0; }
+/* 320 px (1.4.10) */
+@media (max-width: 560px) { .toolbar { flex-wrap: wrap; } .toolbar__sep { display: none; } :has(> .table) { overflow-x: auto; } .team-sheet, .team-sheet * { min-width: 0; max-width: 100%; } .btn { white-space: normal; } .slider-row, .slider-row__head, .slider-row__label, .slider-row__value { min-width: 0; flex-wrap: wrap; white-space: normal; overflow-wrap: anywhere; } .decision__form, .decision__form * { max-width: 100%; } .decision__form label, .decision__form p, .decision__form .hint { overflow-wrap: anywhere; } .decision__form { min-width: 0; padding-inline: 8px; } .calc__row dt, .calc__row dd { white-space: normal; max-width: 100%; } .calc, .calc__row, .calc__row > *, .folder { min-width: 0; flex-wrap: wrap; overflow-wrap: anywhere; } :has(> .team-sheet) { grid-template-columns: minmax(0, 1fr) !important; } }
 
 </style>
   </head>
@@ -7593,6 +7607,61 @@ return {
     root.BizSim.App.init();
   }
 })(window);
+
+</script>
+<script data-src="js/cappy-a11y.js">
+/* cappy-a11y v1 – wspólna warstwa CappySoft (kopia lokalna, bez zależności z sieci). Nie zmienia zasad działania aplikacji. */
+(function () {
+'use strict';
+const OPT = {"nazwa": "BizSim", "wlasnyTytul": 1, "przewijane": ":has(> .table)"};
+const $$ = (q, r = document) => [...r.querySelectorAll(q)], FOK = 'button,a[href],input,select,textarea,summary,[tabindex="0"]';
+const box = document.createElement('div'); box.id = 'a11y-polite'; box.className = 'a11y-sr'; box.setAttribute('role', 'status'); document.body.append(box);
+/* ogłoszenie dla czytnika ekranu */
+window.announce = t => { box.textContent = ''; clearTimeout(announce.t); announce.t = setTimeout(() => { box.textContent = t; }, 60); };
+
+/* Ekrany są rysowane od nowa po każdej zmianie. Fokus klawiatury wraca na ten sam przycisk, a po przejściu na inny ekran trafia na jego nagłówek. */
+let zrodlo = null, last = null, klaw = false; const opis = e => (e.getAttribute('aria-label') || e.textContent || '').trim(), klasa = e => (e.getAttribute('class') || '').split(' ')[0], seen = e => e.getClientRects().length > 0 && !e.disabled;
+const lost = () => !document.activeElement || document.activeElement === document.body, naglowek = () => $$('main h1, main h2, [role=main] h1, [role=main] h2, h1').find(x => seen(x) && !x.dataset.a11yH);
+const zap = e => { if (!(e instanceof Element) || e === document.body || !e.matches(FOK)) return; let r = e.parentElement; while (r && !r.id) r = r.parentElement; const t = opis(e), g = naglowek(), wo = !!(OPT.okno && e.closest(OPT.okno)); if (wo && last && !last.wo) zrodlo = last; last = { wo, e, tag: e.tagName, kl: klasa(e), t, r: r ? r.id : '', n: $$(e.tagName).filter(x => opis(x) === t).indexOf(e), i: r ? $$(e.tagName, r).filter(x => klasa(x) === klasa(e)).indexOf(e) : -1, h: g ? g.textContent : '' }; };
+document.addEventListener('focusin', e => zap(e.target)); for (const k of ['keydown', 'click']) document.addEventListener(k, e => { if (k === 'keydown') klaw = true; if (klaw) zap(document.activeElement); }, true); document.addEventListener('pointerdown', () => { klaw = false; }, true);
+document.addEventListener('focusout', e => { const t = e.target; setTimeout(() => { if (!last || last.e !== t || !t.isConnected || !lost()) return; if (seen(t)) last = null; else wroc(); }); });
+const wybierz = () => { for (const q of OPT.cel || []) { const e = $$(q).find(seen); if (e) return e; } };
+const wroc = () => {
+  const okn = okno(); if (okn) { if (klaw && lost()) { const l = last, z = l && $$(FOK, okn).filter(x => seen(x) && x.tagName === l.tag), t = z && (z.find(x => opis(x) === l.t) || z.filter(x => klasa(x) === l.kl)[Math.max(l.i, 0)]) || $$(FOK, okn).find(seen); if (t) t.focus({ preventScroll: true }); } return; }
+  if (!klaw || !last || last.e.isConnected && seen(last.e) || !lost() || document.querySelector('dialog[open]')) return; const l = last, same = $$(l.tag).filter(x => seen(x) && opis(x) === l.t); if (last.wo && zrodlo) { last = zrodlo; zrodlo = null; if (last.e.isConnected && seen(last.e)) return void last.e.focus({ preventScroll: true }); return wroc(); } let z = same[Math.min(l.n, same.length - 1)]; const g = naglowek(); if (!z) z = wybierz();
+  if (!z && g && g.textContent !== l.h) { g.tabIndex = -1; z = g; } if (!z && l.r && document.getElementById(l.r)) { const p = $$(l.tag, document.getElementById(l.r)).filter(x => seen(x) && klasa(x) === l.kl); z = p[Math.min(Math.max(l.i, 0), p.length - 1)]; } if (!z && g) { g.tabIndex = -1; z = g; } if (!z) { z = $$('main,[role=main]').find(x => x.getClientRects().length); if (z) z.tabIndex = -1; } if (z) z.focus({ preventScroll: z !== g });
+};
+/* ---------- okna, nazwy i ogłoszenia (OPT: okno, wybrane, stan, dziennik, main, nazwa) ---------- */
+function okno() { return OPT.okno ? $$(OPT.okno).filter(x => x.getClientRects().length).pop() : null; }
+const ust = (e, k, v) => { if (e.getAttribute(k) !== v) e.setAttribute(k, v); }, tekst = e => (e.textContent || '').replace(/\s+/g, ' ').trim(), L = (pl, en) => document.documentElement.lang === 'en' ? en : pl;
+let bylo = null; const pam = new Map();
+const nazwij = e => {
+  if (e.labels && e.labels.length && tekst(e.labels[0]) || e.hasAttribute('aria-label') && !e.dataset.a11yN || e.hasAttribute('aria-labelledby')) return; let n = '', p = e; for (let i = 0; i < 3 && !n && p; i++, p = p.parentElement) { let q = p.previousElementSibling; while (q && !tekst(q)) q = q.previousElementSibling; if (q && tekst(q).length < 80 && !q.querySelector('input,select,textarea')) n = tekst(q); if (/^(FIELDSET|SECTION|FORM|MAIN|BODY)$/.test(p.tagName)) break; }
+  const td = e.closest('td'), tb = td && td.closest('table'); if (tb) { const th = tb.querySelectorAll('thead th')[td.cellIndex], r = td.parentElement.cells[0]; n = [r !== td ? tekst(r) : '', th ? tekst(th) : ''].filter(Boolean).join(', ') || n; } if (e.tagName === 'SELECT' && e.options[0] && !e.options[0].value) n = tekst(e.options[0]); n = n || e.placeholder || e.title || L('Pole', 'Field'); ust(e, 'aria-label', n); e.dataset.a11yN = '1';
+};
+const norm = x => x.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const popraw = () => {
+  $$('[role=progressbar],[role=meter]').forEach(nazwij); $$('svg[role=img]:not([aria-label]):not([aria-labelledby]),svg[data-a11y-n]').forEach(e => { if (e.querySelector(':scope > title')) return; const k = e.closest('figure,section,article,.card,.panel,div[class*=card]'), g = k && k.querySelector('h1,h2,h3,h4,figcaption'), t = $$('text', e).map(tekst).filter(Boolean).join(', '); ust(e, 'aria-label', ((g ? tekst(g) : L('Wykres', 'Chart')) + (t ? ': ' + t : '')).slice(0, 400)); e.dataset.a11yN = '1'; }); if (OPT.stopka) $$(OPT.stopka).forEach(e => { ust(e, 'role', 'region'); ust(e, 'aria-label', L('Uwagi', 'Notes')); }); $$('input:not([type=hidden]):not([type=button]),select,textarea').filter(e => e.getClientRects().length).forEach(nazwij); for (const q of OPT.wybrane || []) $$(q[0]).forEach(b => ust(b, q[2] || 'aria-pressed', q[2] === 'aria-current' ? (b.matches(q[1]) ? 'page' : 'false') : String(b.matches(q[1]))));
+  $$('button[aria-label],a[aria-label]').forEach(b => { const t = tekst(b), a = b.getAttribute('aria-label'); if (OPT.bezNazwy && b.matches(OPT.bezNazwy)) b.removeAttribute('aria-label'); else if (/[\p{L}\p{N}]/u.test(t) && !(' ' + norm(a) + ' ').includes(' ' + norm(t) + ' ')) b.setAttribute('aria-label', t + ' – ' + a); }); $$('div[aria-label]:not([role]),span[aria-label]:not([role])').forEach(e => ust(e, 'role', 'img')); $$('th').forEach(e => { if (!tekst(e) && !e.querySelector('.a11y-sr')) { const s = document.createElement('span'); s.className = 'a11y-sr'; s.textContent = L('Działania', 'Actions'); e.append(s); } });
+  $$(OPT.przewijane || '.nic').forEach(e => { if (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1) { if (!e.hasAttribute('tabindex')) { e.tabIndex = 0; if (!e.hasAttribute('role') && e.tagName === 'DIV') { ust(e, 'role', 'group'); ust(e, 'aria-label', L('Fragment przewijany', 'Scrollable area')); } } } });
+  if (OPT.main) $$(OPT.main).forEach(m => { ust(m, 'role', 'main'); }); const m = $$('main,[role=main]').find(x => x.getClientRects().length); if (m && OPT.nazwa) { const jest = $$('h1').find(x => x.getClientRects().length && !x.dataset.a11yH), mam = m.querySelector('h1[data-a11y-h]'); if (jest && mam) mam.remove(); else if (!jest && !mam) { const h = document.createElement('h1'); h.className = 'a11y-sr'; h.dataset.a11yH = '1'; h.textContent = OPT.nazwa; m.prepend(h); } }
+  $$('.toast').forEach(e => ust(e, 'role', 'status')); if (OPT.bezroli) $$(OPT.bezroli).forEach(e => ust(e, 'role', 'none'));
+  let po = 0; $$('h1,h2,h3,h4,h5,h6').filter(e => e.getClientRects().length && !e.closest('dialog,[role=dialog]')).forEach(e => { const n = +e.tagName[1], r = Math.min(n, po + 1 || 1); if (r !== n) ust(e, 'aria-level', String(r)); else if (e.hasAttribute('aria-level')) e.removeAttribute('aria-level'); po = r; });
+  const o = okno(); if (o) { ust(o, 'role', 'dialog'); ust(o, 'aria-modal', 'true'); if (!o.hasAttribute('aria-labelledby')) { const g = o.querySelector('h1,h2,h3,h4,.mtitle'); ust(o, 'aria-label', g ? tekst(g) : L('Okno', 'Dialog')); } if (klaw && !o.contains(document.activeElement)) { const f = $$(FOK, o).find(seen); if (f) f.focus(); } bylo = o; } else if (bylo) { bylo = null; wroc(); }
+};
+/* nowe teksty na ekranie: wynik rzutu, komunikaty, dziennik */
+const zdanie = e => (e.innerText || '').trim().replace(/\s*\n+\s*/g, '. ').replace(/([.:;,!?])\.(?= )/g, '$1');
+const mow = () => { const n = []; for (const q of OPT.stan || []) $$(q).filter(x => x.getClientRects().length).slice(0, 1).forEach(e => { const t = zdanie(e); if (pam.get(q) !== t) { if (pam.has(q) && t) n.push(t); pam.set(q, t); } }); if (OPT.dziennik) { const e = $$(OPT.dziennik), t = e.map(tekst), st = pam.get('dz'); if (st) { const l = st.slice(), nw = t.filter(x => { const i = l.indexOf(x); if (i >= 0) { l.splice(i, 1); return false; } return true; }); if (nw.length && nw.length < 6) n.push((OPT.nowe === 'gora' ? nw.reverse() : nw).join('. ')); } pam.set('dz', t); } if (n.length) announce([...new Set(n)].map(x => /[.!?…]$/.test(x) ? x : x + '.').join(' ').slice(0, 400)); };
+if (OPT.okno) document.addEventListener('keydown', e => { const o = okno(); if (!o) return; if (e.key === 'Tab') { const f = $$(FOK, o).filter(seen); if (!f.length) return; const a = document.activeElement, i = f.indexOf(a); if (e.shiftKey ? i <= 0 : i === f.length - 1 || i < 0) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } } else if (e.key === 'Escape') { const b = $$('button', o).filter(seen), z = b.find(x => /^(✕|×|anuluj|zamknij|cancel|close|nie teraz|not now|wróć|back)/i.test(tekst(x) || x.getAttribute('aria-label') || '')) || (b.length === 1 ? b[0] : null); if (z) { e.stopPropagation(); z.click(); } } }, true);
+let mt = 0;
+
+/* „Przejdź do treści” jako pierwszy przystanek klawisza Tab */
+const skok = document.createElement('a'); skok.className = 'a11y-skok'; skok.href = '#'; if (!document.querySelector('.skip-link, .skip')) document.body.prepend(skok); skok.addEventListener('click', e => { e.preventDefault(); const m = $$('main, [role=main]').find(x => x.getClientRects().length); if (m) { m.tabIndex = -1; m.focus(); } });
+const napis = () => { const t = document.documentElement.lang === 'en' ? 'Skip to content' : 'Przejdź do treści'; if (skok.textContent !== t) skok.textContent = t; const m = $$('main, [role=main]').find(x => x.getClientRects().length); if (m) { if (!m.id) m.id = 'tresc'; const c = '#' + m.id; if (skok.getAttribute('href') !== c) skok.setAttribute('href', c); } };
+/* Tytuł karty zaczyna się od nazwy ekranu */
+const APKA = OPT.nazwa || (document.title.match(/Cappy\w+/) || [''])[0], tytul = () => { const n = document.querySelector('nav [aria-current=page]'), g = naglowek(), t = n ? n.textContent.trim() : g ? g.textContent.trim() : ''; const chce = t && t !== APKA ? t + ' – ' + APKA : ''; if (chce && !OPT.wlasnyTytul && document.title !== chce) document.title = chce; };
+let cz = 0; new MutationObserver(() => { wroc(); if (OPT.stan || OPT.dziennik) { clearTimeout(mt); mt = setTimeout(mow, 350); } if (!cz) cz = setTimeout(() => { cz = 0; popraw(); tytul(); napis(); }, 60); }).observe(document.body, { childList: true, subtree: true }); popraw(); tytul(); napis(); mow();
+})();
 
 </script>
   </body>
