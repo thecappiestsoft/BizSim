@@ -1,7 +1,7 @@
 {
   "name": "bizsim",
   "productName": "BizSim",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Klasa zamienia się w rynek: firmy ustalają ceny, marketing i produkcję co kwartał. Darmowa gra ekonomiczna na lekcję BiZ.",
   "main": "main.js",
