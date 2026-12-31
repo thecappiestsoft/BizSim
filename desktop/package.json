@@ -1,0 +1,91 @@
+{
+  "name": "bizsim",
+  "productName": "BizSim",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Klasa zamienia się w rynek: firmy ustalają ceny, marketing i produkcję co kwartał. Darmowa gra ekonomiczna na lekcję BiZ.",
+  "main": "main.js",
+  "author": "CappySoft.pl <thecappiestsoft@gmail.com>",
+  "homepage": "https://www.cappysoft.pl",
+  "license": "MIT",
+  "cappy": {},
+  "scripts": {
+    "start": "node przygotuj.mjs && electron .",
+    "dist": "node przygotuj.mjs && electron-builder --publish never",
+    "test": "node test.mjs"
+  },
+  "devDependencies": {
+    "electron": "45.0.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "pl.cappysoft.bizsim",
+    "copyright": "© 2026 CappySoft.pl",
+    "directories": {
+      "output": "release",
+      "buildResources": "."
+    },
+    "files": [
+      "main.js",
+      "icon.png",
+      "app/**"
+    ],
+    "publish": null,
+    "win": {
+      "icon": "icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "BizSim-${version}-Windows-instalator.${ext}"
+    },
+    "portable": {
+      "artifactName": "BizSim-${version}-Windows-przenosny.${ext}"
+    },
+    "mac": {
+      "icon": "icon.png",
+      "category": "public.app-category.education",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "BizSim-${version}-macOS-${arch}.${ext}",
+      "extendInfo": {
+        "NSCameraUsageDescription": "Kamera jest używana tylko w funkcjach, które jej wymagają.",
+        "NSMicrophoneUsageDescription": "Mikrofon jest używany tylko w funkcjach, które go wymagają."
+      }
+    },
+    "linux": {
+      "icon": "icon.png",
+      "category": "Education",
+      "executableName": "bizsim",
+      "maintainer": "CappySoft.pl <thecappiestsoft@gmail.com>",
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "artifactName": "BizSim-${version}-Linux-${arch}.${ext}"
+    }
+  }
+}
