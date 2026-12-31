@@ -190,3 +190,9 @@ ustawionym na `""`. Przy imporcie sprawdzane są wymagane klucze i suma kontroln
 | Nowy widok | `js/ui/views/<nazwa>-view.js` + gałąź w `viewModule()` w `js/app.js` |
 
 Po zmianach uruchom `npm test` i `npm run build`.
+
+## Program na Windows, macOS i Linux
+
+Gotowe wersje, które działają bez internetu i przeglądarki, są w [wydaniach](https://github.com/thecappiestsoft/BizSim/releases/latest). Nie mają płatnego podpisu, więc przy pierwszym uruchomieniu system pokaże ostrzeżenie.
+
+Buduje je GitHub Actions z folderu [`desktop/`](desktop): podnieś wersję w `desktop/package.json`, scal zmianę i dodaj tag z tym samym numerem, np. `v1.0.1`. Paczki trafią do szkicu wydania.
